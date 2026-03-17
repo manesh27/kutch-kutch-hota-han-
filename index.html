@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Security Verification</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SCREEN 1: The Trap -->
+  <div id="screen-question" class="screen active">
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <div class="card" id="main-card">
+      <div class="badge">⚠ SYSTEM ALERT</div>
+      <div class="alert-icon">🔍</div>
+      <h1>Suspicious Activity<br><span>Detected</span></h1>
+      <p class="subtitle">Our systems have flagged your device.<br>Are you a human or a robot?</p>
+
+      <div class="btn-group">
+        <button id="btn-yes" class="btn btn-yes" onclick="handleYes()">
+          <span class="btn-text">YES, I'm Human</span>
+          <span class="btn-glow"></span>
+        </button>
+        <button id="btn-no" class="btn btn-no" onclick="handleNo()">
+          <span class="btn-text">NO, I'm a Robot</span>
+        </button>
+      </div>
+
+      <p class="fine-print">By clicking YES, you confirm you are not a robot. This action is logged.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: YES → Happy outcome -->
+  <div id="screen-yes" class="screen">
+    <div class="confetti-container" id="confetti"></div>
+    <div class="card card-success">
+      <div class="success-icon">🎉</div>
+      <h2>VERIFICATION COMPLETE!</h2>
+      <p>Congratulations, you passed our advanced human detection test.</p>
+      <p class="sub">Your IP has been <strong>whitelisted</strong> for the next <span id="timer">10</span> years.</p>
+      <p class="gotcha">Just kidding lol — you got pranked 😂</p>
+      <button class="btn btn-restart" onclick="restart()">Prank Someone Else →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: NO → Camera + Caught You -->
+  <div id="screen-no" class="screen">
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+    <div class="card card-caught">
+      <div class="caught-header">
+        <div class="recording-dot"></div>
+        <span>LIVE FEED — CAPTURING EVIDENCE</span>
+      </div>
+      <div class="camera-wrapper">
+        <video id="camera-feed" autoplay playsinline muted></video>
+        <canvas id="snapshot-canvas"></canvas>
+        <div class="camera-overlay">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div id="camera-error" class="camera-error hidden">
+          <span>📷 Camera access denied<br><small>But we already got you 😈</small></span>
+        </div>
+      </div>
+
+      <div class="caught-text">
+        <h2>🚨 CAUGHT YOU 🚨</h2>
+        <p id="caught-subtitle">Your face has been recorded and sent to our servers.</p>
+        <p class="caught-fine-print">Just kidding — but you DID just admit to being a robot 🤖</p>
+      </div>
+
+      <div class="fake-progress">
+        <div class="fake-bar" id="fake-bar"></div>
+        <span id="fake-label">Uploading evidence... 0%</span>
+      </div>
+
+      <button class="btn btn-restart dark" onclick="restart()">Start Over →</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

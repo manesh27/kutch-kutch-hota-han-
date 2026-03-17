@@ -1,0 +1,405 @@
+/* ============================================
+   PRANK APP — Production CSS
+   Aesthetic: Fake OS / System Alert / Terminal
+   ============================================ */
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --border: #2a2a3a;
+  --accent: #ff3a3a;
+  --accent2: #ffb800;
+  --green: #00ff88;
+  --text: #e8e8f0;
+  --muted: #6a6a8a;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+/* ── Screens ── */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1;
+}
+.screen.active { display: flex; }
+
+/* ── Background FX ── */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.15) 2px,
+    rgba(0,0,0,0.15) 4px
+  );
+}
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  z-index: 10;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(255,58,58,0.1),
+    0 0 60px rgba(255,58,58,0.08),
+    0 24px 80px rgba(0,0,0,0.6);
+  animation: cardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  background: rgba(255,58,58,0.15);
+  border: 1px solid rgba(255,58,58,0.4);
+  color: var(--accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  animation: blink 1.5s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Alert Icon ── */
+.alert-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  animation: shake 0.5s ease 0.5s both;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ── Headings ── */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+h1 span { color: var(--accent); }
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* ── Buttons ── */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-yes {
+  background: var(--green);
+  color: #000;
+  box-shadow: 0 0 24px rgba(0,255,136,0.3);
+}
+.btn-yes:hover {
+  box-shadow: 0 0 40px rgba(0,255,136,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-yes:hover .btn-glow { opacity: 1; }
+
+.btn-no {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-no:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-restart {
+  background: var(--accent2);
+  color: #000;
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+
+.btn-restart.dark {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* ── Fine Print ── */
+.fine-print {
+  font-size: 0.6rem;
+  color: var(--muted);
+  opacity: 0.5;
+  line-height: 1.6;
+}
+
+/* ── SUCCESS SCREEN ── */
+.card-success {
+  border-color: rgba(0,255,136,0.3);
+  box-shadow:
+    0 0 60px rgba(0,255,136,0.1),
+    0 24px 80px rgba(0,0,0,0.6);
+}
+.success-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.card-success h2 { color: var(--green); }
+.card-success p { color: var(--muted); font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.5rem; }
+.card-success .sub { color: var(--text); }
+.gotcha {
+  margin-top: 1rem;
+  font-size: 1rem !important;
+  color: var(--accent2) !important;
+  font-weight: 700;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── CAUGHT SCREEN ── */
+.card-caught {
+  max-width: 520px;
+  border-color: rgba(255,58,58,0.4);
+  box-shadow:
+    0 0 0 1px rgba(255,58,58,0.2),
+    0 0 60px rgba(255,58,58,0.15),
+    0 24px 80px rgba(0,0,0,0.8);
+  padding: 1.5rem;
+}
+
+.caught-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.recording-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: blink 1s step-end infinite;
+}
+
+/* Camera */
+.camera-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #000;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+
+#camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1); /* mirror effect */
+}
+
+#snapshot-canvas { display: none; }
+
+/* Camera corners */
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--green);
+  border-style: solid;
+}
+.corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  animation: scanDown 2s linear infinite;
+  opacity: 0.6;
+}
+@keyframes scanDown {
+  from { top: 0; }
+  to   { top: 100%; }
+}
+
+.camera-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.9);
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 2;
+  color: var(--muted);
+}
+.camera-error.hidden { display: none; }
+
+/* Caught text */
+.caught-text { margin-bottom: 1rem; }
+.caught-text h2 { font-size: 1.6rem; color: var(--accent); letter-spacing: 0.05em; }
+.caught-text p { font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.7; }
+.caught-fine-print { color: var(--accent2) !important; font-weight: 700; }
+
+/* Fake Progress */
+.fake-progress {
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  height: 20px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+.fake-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.3s ease;
+}
+#fake-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .card { padding: 1.75rem 1.25rem; }
+  h1 { font-size: 1.5rem; }
+  .camera-wrapper { aspect-ratio: 3/4; }
+}
